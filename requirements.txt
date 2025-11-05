@@ -1,0 +1,6 @@
+Flask
+pyodbc
+bcrypt
+pandas
+openpyxl
+reportlab
