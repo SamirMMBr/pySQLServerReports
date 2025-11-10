@@ -1,14 +1,39 @@
 <!DOCTYPE html>
 <html>
    <head>
-      <title>Relatório</title>
+      <title>Relatório - Minha Empresa</title>
       <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script><script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
       <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+	  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
    </head>
    <body>
       <h2>Relatório - Página {{ pagina }} de {{ total_paginas }}</h2>
       <form method="GET">
-         Busca rápida: <input type="text" id="busca" name="busca" value="{{ filtros.get('busca','') }}"> <script>$(function(){$('#busca').autocomplete({source:'/autocomplete'});});</script>ID: <input type="text" name="id" value="{{ filtros.get('id','') }}"> Nome: <input type="text" name="nome" value="{{ filtros.get('nome','') }}"> UF: <input type="text" name="uf" value="{{ filtros.get('uf','') }}"> Cidade: <input type="text" name="cidade" value="{{ filtros.get('cidade','') }}"> Valor Mín: <input type="number" name="valor_min" value="{{ filtros.get('valor_min','') }}"> Valor Máx: <input type="number" name="valor_max" value="{{ filtros.get('valor_max','') }}"> <button type="submit">Filtrar</button>
+		
+		<div class='form-group search'>
+			<label for='search'>Busca rápida:</label>
+			<input type="text" id="busca" name="busca" placeholder="Digite o que deseja pesquisar no resultado, que já foi carregado e/ou filtrado." value="{{ filtros.get('busca','') }}"> <script>$(function(){$('#busca').autocomplete({source:'/autocomplete'});});</script> </div>
+		
+		<div class='form-group id'>	
+			<label for='id'>ID:</label>
+			<input type="text" id="id" name="id" value="{{ filtros.get('id','') }}"> </div>
+		<div class='form-group Nome'>
+			<label for='name'>Nome:</label>
+			<input type="text" id="name" name="nome" value="{{ filtros.get('nome','') }}"> </div>
+		<div class='form-group UF'>
+			<label for='uf'>UF:</label>
+			<input type="text" id="uf" name="uf" value="{{ filtros.get('uf','') }}"> </div>
+		<div class='form-group Cidade'>
+			<label for='city'>Cidade:</label>
+			<input type="text" id="city" name="cidade" value="{{ filtros.get('cidade','') }}"> </div>
+		<div class='form-group Mín'>
+			<label for='min'>Valor Mín:</label>
+			<input type="number" id="min" name="valor_min" value="{{ filtros.get('valor_min','') }}"> </div>
+		<div class='form-group max'>
+			<label for='max'>Valor Máx:</label>
+			<input type="number" id="max" name="valor_max" value="{{ filtros.get('valor_max','') }}"> </div>
+		
+		<button type="submit">Filtrar</button>
       </form>
       <br>
       <table border="1">
@@ -29,6 +54,11 @@
          </tr>
          {% endfor %}
       </table>
-      <br>{% if pagina > 1 %}<a href="{{ url_for('relatorio', pagina=pagina-1, **filtros) }}">Anterior</a>{% endif %}{% if pagina < total_paginas %}<a href="{{ url_for('relatorio', pagina=pagina+1, **filtros) }}">Próxima</a>{% endif %}<br><br><a href="{{ url_for('export_pdf') }}">Exportar PDF</a> | <a href="{{ url_for('export_excel') }}">Exportar Excel</a> | <a href="{{ url_for('export_pdf_filtrado', **filtros) }}">Exportar PDF Filtrado</a> | <a href="{{ url_for('export_excel_filtrado', **filtros) }}">Exportar Excel Filtrado</a>
+      <br>{% if pagina > 1 %}<a href="{{ url_for('relatorio', pagina=pagina-1, **filtros) }}"> Anterior | </a>{% endif %}{% if pagina < total_paginas %}<a href="{{ url_for('relatorio', pagina=pagina+1, **filtros) }}"> Próxima </a>{% endif %}
+	  <br><br>
+	  <a href="{{ url_for('export_pdf') }}">Exportar PDF</a> | 
+	  <a href="{{ url_for('export_excel') }}">Exportar Excel</a> | 
+	  <a href="{{ url_for('export_pdf_filtrado', **filtros) }}">Exportar PDF Filtrado</a> | 
+	  <a href="{{ url_for('export_excel_filtrado', **filtros) }}">Exportar Excel Filtrado</a>
    </body>
 </html>
